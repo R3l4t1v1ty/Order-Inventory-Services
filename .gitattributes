@@ -1,0 +1,18 @@
+# Normalize all text files to LF in the repo AND in the working tree, on every
+# OS. This keeps line endings consistent for everyone who clones, and — since
+# the code runs inside Linux containers — guarantees shell snippets and scripts
+# don't get CRLF endings that would break in Linux.
+* text=auto eol=lf
+
+# Explicitly treat shell scripts as LF (belt-and-suspenders for anything run
+# inside the containers).
+*.sh text eol=lf
+
+# Binary files: never apply line-ending or text conversion to these.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
+*.gz binary
+*.ico binary
